@@ -404,54 +404,41 @@ Branch2 <----> Branch3
 
 
 cisco-sdwan-multi-vpn-lab/
-
+.
+├── certificates
+│   ├── ca
+│   └── csr
+├── controllers
+│   ├── vbond
+│   │   └── config.txt
+│   ├── vmanage
+│   │   └── config.txt
+│   └── vsmart
+│       └── config.txt
+├── mpls-underlay
+│   ├── core
+│   │   └── config.txt
+│   ├── edge1
+│   │   └── config.txt
+│   ├── edge2
+│   │   └── config.txt
+│   ├── edge3
+│   │   └── config.txt
+│   └── edge4
+│       └── config.txt
 ├── README.md
-│
-├── topology/
-│ ├── sdwan-topology.png
-│ └── mpls-topology.png
-│
-├── eve-ng/
-│ └── lab-files/
-│
-├── mpls-underlay/
-│ ├── README.md
-│ ├── pe1/
-│ │ └── pe1-config.txt
-│ ├── pe2/
-│ │ └── pe2-config.txt
-│ ├── pe3/
-│ │ └── pe3-config.txt
-│ ├── pe4/
-│ │ └── pe4-config.txt
-│ └── core/
-│ └── core-config.txt
-│
-├── controllers/
-│ ├── vmanage/
-│ ├── vsmart/
-│ └── vbond/
-│
-├── edge-devices/
-│ ├── datacenter/
-│ ├── branch1/
-│ ├── branch2/
-│ └── branch3/
-│
-├── certificates/
-│ ├── ca/
-│ └── csr/
-│
-├── policies/
-│
-├── ip-plan/
-│
-└── troubleshooting/
-
-
-
-
-
+├── topology
+│   └── sdwan-topology.png
+├── trobleshooting
+└── vedge-divices
+    ├── branch1
+    │   └── config.txt
+    ├── branch2
+    │   └── config.txt
+    ├── branch3
+    │   └── config.txt
+    └── datacenter
+        └── config.txt
 
 ---
 
