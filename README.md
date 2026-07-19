@@ -1,5 +1,7 @@
 # Cisco SD-WAN Multi VPN Enterprise Lab
-
+<p align="center">
+  <img src="topology/sdwan-topology.png" alt="SD-WAN Topology" width="900">
+</p>
 ## Overview
 
 This project demonstrates a Cisco SD-WAN enterprise lab designed and implemented in EVE-NG.
