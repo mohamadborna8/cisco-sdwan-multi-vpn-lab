@@ -4,22 +4,43 @@
 
 This project demonstrates a Cisco SD-WAN (Viptela) enterprise lab environment designed to simulate a real-world WAN architecture.
 
-The lab includes a centralized Data Center, three Branch sites, Cisco SD-WAN controllers, and a dedicated Docker-based Certificate Authority for secure device authentication.
+The lab includes:
 
-The main goal of this project is to implement multiple SD-WAN VPN segmentation models using centralized policies.
+* One Data Center site
+* Three Branch sites
+* Cisco SD-WAN controllers
+* Docker-based Root Certificate Authority
+
+The main goal of this project is to implement multiple SD-WAN VPN segmentation models using centralized policies and different communication designs.
 
 ---
 
-# Lab Architecture
+# Lab Topology
 
-The topology consists of four sites:
+The SD-WAN topology is deployed on **EVE-NG** and consists of:
+
+* vManage
+* vSmart
+* vBond
+* Data Center Edge Router
+* Branch1 Edge Router
+* Branch2 Edge Router
+* Branch3 Edge Router
+
+## Topology Diagram
+
+![SD-WAN Topology](topology/sdwan-topology.png)
+
+---
+
+# High-Level Architecture
+
+The topology contains four sites:
 
 * Data Center (Hub)
 * Branch 1
 * Branch 2
 * Branch 3
-
-High-level topology:
 
 ```text
                     Data Center
@@ -34,9 +55,7 @@ High-level topology:
 
 # SD-WAN Components
 
-## Controllers
-
-### vManage
+## vManage
 
 Management Plane:
 
@@ -45,15 +64,15 @@ Management Plane:
 * Monitoring
 * Template management
 
-### vSmart
+## vSmart
 
 Control Plane:
 
 * OMP route exchange
-* Control policies
+* Control policy enforcement
 * VPN route distribution
 
-### vBond
+## vBond
 
 Orchestration Plane:
 
@@ -93,12 +112,10 @@ Implemented:
 
 ## Virtualization Platform
 
-The SD-WAN topology is deployed on:
-
 * EVE-NG
 * KVM/QEMU Hypervisor
 
-## Components
+## SD-WAN Components
 
 ### Controllers
 
@@ -119,9 +136,53 @@ The SD-WAN topology is deployed on:
 
 ---
 
+# Site LAN Segmentation
+
+Each site contains three separated LAN segments.
+
+The Data Center and all Branch sites have dedicated LAN networks mapped to each SD-WAN VPN.
+
+```text
+                    Site
+
+                      |
+        --------------------------------
+        |              |               |
+     LAN VPN10      LAN VPN20      LAN VPN30
+```
+
+## VPN Mapping
+
+| VPN    | LAN Segment | Purpose                   |
+| ------ | ----------- | ------------------------- |
+| VPN 10 | LAN 10      | Data Center Access        |
+| VPN 20 | LAN 20      | Hub Transit Communication |
+| VPN 30 | LAN 30      | Full Mesh Communication   |
+
+Example:
+
+```text
+Data Center:
+
+LAN10  ---> VPN10
+LAN20  ---> VPN20
+LAN30  ---> VPN30
+
+
+Branch1:
+
+LAN10  ---> VPN10
+LAN20  ---> VPN20
+LAN30  ---> VPN30
+```
+
+This design provides complete traffic separation between different services and allows independent SD-WAN policies for each VPN.
+
+---
+
 # VPN Segmentation Design
 
-This SD-WAN fabric contains three VPNs with different communication models.
+The SD-WAN fabric contains three VPNs with different communication models.
 
 ---
 
@@ -129,7 +190,7 @@ This SD-WAN fabric contains three VPNs with different communication models.
 
 ## Purpose
 
-Branch sites can access only the Data Center.
+Branch sites can communicate only with the Data Center.
 
 Topology:
 
@@ -141,32 +202,32 @@ Topology:
         BR1         BR2         BR3
 ```
 
-Allowed communication:
+Allowed:
 
 ```text
-BR1 ---> Data Center
+Branch1 ---> Data Center
 
-BR2 ---> Data Center
+Branch2 ---> Data Center
 
-BR3 ---> Data Center
+Branch3 ---> Data Center
 ```
 
-Blocked communication:
+Blocked:
 
 ```text
-BR1 ---> BR2  X
+Branch1 ---> Branch2  X
 
-BR1 ---> BR3  X
+Branch1 ---> Branch3  X
 
-BR2 ---> BR3  X
+Branch2 ---> Branch3  X
 ```
 
 Use Cases:
 
-* Centralized Applications
 * ERP Systems
-* Internal Services
-* Database Access
+* Central Applications
+* Database Services
+* Internal Resources
 
 ---
 
@@ -174,7 +235,7 @@ Use Cases:
 
 ## Purpose
 
-Branch sites can communicate with each other through the Data Center.
+Branch sites communicate with each other through the Data Center.
 
 Topology:
 
@@ -185,7 +246,6 @@ BR1 --------
               Data Center
              /
 BR2 --------
-
 
 BR3 --------
 
@@ -237,8 +297,8 @@ BR2 <----> BR3
 
 Use Cases:
 
-* Voice Traffic
-* Real-Time Applications
+* Voice Applications
+* Real-Time Services
 * Low Latency Communication
 
 ---
@@ -254,6 +314,7 @@ Use Cases:
 * Hub and Spoke Design
 * Hub Transit Design
 * Full Mesh Design
+* Multi-VPN LAN Segmentation
 
 ---
 
@@ -265,8 +326,7 @@ cisco-sdwan-multi-vpn-lab/
 ├── README.md
 │
 ├── topology/
-│   ├── sdwan-topology.png
-│   └── eve-ng-topology.png
+│   └── sdwan-topology.png
 │
 ├── eve-ng/
 │   └── lab-files/
@@ -330,7 +390,7 @@ This lab demonstrates practical knowledge of:
 * VPN Segmentation
 * Policy-Based Traffic Control
 * PKI Infrastructure
-* Virtual Lab Deployment
+* EVE-NG Virtual Lab Deployment
 
 ---
 
