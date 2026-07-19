@@ -1,350 +1,444 @@
-# Cisco SD-WAN Multi-VPN Enterprise Lab
+# Cisco SD-WAN Multi VPN Enterprise Lab
 
 ## Overview
 
-This project demonstrates a Cisco SD-WAN (Viptela) enterprise lab environment designed to simulate a real-world WAN architecture.
+This project demonstrates a Cisco SD-WAN enterprise lab designed and implemented in EVE-NG.
 
-The lab includes:
+The lab simulates a real-world enterprise WAN architecture with:
 
-* One Data Center site
-* Three Branch sites
-* Cisco SD-WAN controllers
-* Docker-based Root Certificate Authority
+- Cisco SD-WAN Overlay
+- MPLS Service Provider Underlay
+- Internet Transport
+- Multi VPN Segmentation
+- Docker Based Certificate Authority
 
-The main goal of this project is to implement multiple SD-WAN VPN segmentation models using centralized policies and different communication designs.
 
----
+## Topology Summary
 
-# Lab Topology
+The topology contains:
 
-The SD-WAN topology is deployed on **EVE-NG** and consists of:
+- 1 Data Center
+- 3 Branch Sites
+- 1 MPLS Core Network
+- 4 MPLS Provider Edge Routers
+- vManage
+- vSmart
+- vBond
 
-* vManage
-* vSmart
-* vBond
-* Data Center Edge Router
-* Branch1 Edge Router
-* Branch2 Edge Router
-* Branch3 Edge Router
-
-## Topology Diagram
-
-![SD-WAN Topology](topology/sdwan-topology.png)
-
----
-
-# High-Level Architecture
-
-The topology contains four sites:
-
-* Data Center (Hub)
-* Branch 1
-* Branch 2
-* Branch 3
-
-```text
-                    Data Center
-                       (HUB)
-                         |
-        --------------------------------
-        |              |               |
-      Branch1       Branch2        Branch3
-```
-
----
-
-# SD-WAN Components
-
-## vManage
-
-Management Plane:
-
-* Device management
-* Configuration deployment
-* Monitoring
-* Template management
-
-## vSmart
-
-Control Plane:
-
-* OMP route exchange
-* Control policy enforcement
-* VPN route distribution
-
-## vBond
-
-Orchestration Plane:
-
-* Initial device authentication
-* NAT traversal
-* Controller discovery
-
----
-
-# Certificate Infrastructure
-
-A dedicated Docker-based Root Certificate Authority is deployed for SD-WAN device authentication.
-
-Certificate workflow:
-
-```text
-                 Root CA
-            (Docker Container)
-                    |
-        -------------------------
-        |           |           |
-     vManage      vSmart      vBond
-                    |
-                  vEdge
-```
-
-Implemented:
-
-* Root CA deployment
-* CSR generation
-* Certificate signing
-* Device certificate installation
 
 ---
 
 # Lab Environment
 
-## Virtualization Platform
+## Platform
 
-* EVE-NG
-* KVM/QEMU Hypervisor
+- EVE-NG
 
-## SD-WAN Components
+## SD-WAN Controllers
 
-### Controllers
+- vManage
+- vSmart
+- vBond
 
-* vManage
-* vSmart
-* vBond
 
-### Edge Devices
+## Enterprise Sites
 
-* Data Center Edge Router
-* Branch1 Edge Router
-* Branch2 Edge Router
-* Branch3 Edge Router
+- Data Cente
+- Branch1
+- Branch2
+- Branch3
 
-### Certificate Server
 
-* Docker-based Root CA Server
+## Certificate Server
+
+- Docker Based Root CA
+
 
 ---
 
-# Site LAN Segmentation
-
-Each site contains three separated LAN segments.
-
-The Data Center and all Branch sites have dedicated LAN networks mapped to each SD-WAN VPN.
-
-```text
-                    Site
-
-                      |
-        --------------------------------
-        |              |               |
-     LAN VPN10      LAN VPN20      LAN VPN30
-```
-
-## VPN Mapping
-
-| VPN    | LAN Segment | Purpose                   |
-| ------ | ----------- | ------------------------- |
-| VPN 10 | LAN 10      | Data Center Access        |
-| VPN 20 | LAN 20      | Hub Transit Communication |
-| VPN 30 | LAN 30      | Full Mesh Communication   |
-
-Example:
-
-```text
-Data Center:
-
-LAN10  ---> VPN10
-LAN20  ---> VPN20
-LAN30  ---> VPN30
+# Network Architecture
 
 
-Branch1:
+The design consists of two layers:
 
-LAN10  ---> VPN10
-LAN20  ---> VPN20
-LAN30  ---> VPN30
-```
 
-This design provides complete traffic separation between different services and allows independent SD-WAN policies for each VPN.
+## Underlay Network
+
+WAN connectivity is provided using:
+
+- MPLS Transport
+- Internet Transport
+
+
+## Overlay Network
+
+Cisco SD-WAN provides:
+
+- Secure tunnels
+- VPN segmentation
+- Dynamic path selection
+- Centralized policies
+
 
 ---
 
-# VPN Segmentation Design
+# High Level Topology
 
-The SD-WAN fabric contains three VPNs with different communication models.
+
+                MPLS Provider Network
+
+
+          PE1                        PE2
+
+           |          core           |
+
+           |                         |
+
+          PE3                       PE4
+
+
+
+                MPLS Transport
+
+
+
+
+                SD-WAN Overlay
+
+
+                Data Center
+
+                     |
+
+    ---------------------------------
+
+    |              |                |
+
+ Branch1        Branch2         Branch3
+
+
+
+               Internet Transport
+
+
+
 
 ---
 
-# VPN 10 - Data Center Access (Hub & Spoke)
+# MPLS Underlay
 
-## Purpose
 
-Branch sites can communicate only with the Data Center.
+The MPLS network simulates a Service Provider environment.
 
-Topology:
 
-```text
-                 Data Center
-                      |
-          -------------------------
-          |           |           |
-        BR1         BR2         BR3
-```
+## MPLS Devices
+
+
+| Device | Role |
+|---|---|
+| PE1 | Provider Edge |
+| PE2 | Provider Edge |
+| PE3 | Provider Edge |
+| PE4 | Provider Edge |
+| Core | MPLS Backbone |
+
+
+## Implemented Technologies
+
+- ISIS
+- MPLS
+- LDP
+- VRF
+- MPLS L3VPN
+- MP-BGP VPNv4
+
+
+## MPLS Responsibilities
+
+- Label switching
+- Customer connectivity
+- VPN route exchange
+- WAN transport
+
+
+---
+
+# WAN Transport Design
+
+
+Each SD-WAN site has two WAN connections:
+
+
+             Site
+
+
+              |
+
+    ----------------------
+
+    |                    |
+
+  MPLS              Internet
+
+Transport          Transport
+
+
+
+
+
+
+Benefits:
+
+- Transport redundancy
+- Path diversity
+- Failover capability
+- Better traffic engineering
+
+
+---
+
+# SD-WAN Controllers
+
+
+## vManage
+
+Management Plane:
+
+- Device management
+- Configuration templates
+- Monitoring
+- Policy deployment
+
+
+## vSmart
+
+Control Plane:
+
+- OMP routing
+- Route distribution
+- Control policies
+- TLOC management
+
+
+## vBond
+
+Orchestration Plane:
+
+- Authentication
+- NAT traversal
+- Controller discovery
+
+
+---
+
+# Certificate Infrastructure
+
+
+A Docker based Root CA is used for SD-WAN authentication.
+
+
+Certificate Flow:
+
+              Root CA
+
+         Docker Container
+
+                |
+
+    ------------------------
+
+    |          |           |
+
+ vManage    vSmart      vBond
+
+                |
+
+           Edge Devices
+
+
+
+Implemented:
+
+- Root CA deployment
+- CSR generation
+- Certificate signing
+- Certificate installation
+
+
+---
+
+# Site Design
+
+
+| Site | Role |
+|---|---|
+| Data Center | Hub |
+| Branch1 | Remote Branch |
+| Branch2 | Remote Branch |
+| Branch3 | Remote Branch |
+
+
+Each site contains three LAN segments:
+
+                Site
+
+
+                  |
+
+    ----------------------------
+
+    |            |             |
+
+  LAN10        LAN20        LAN30
+
+    |            |             |
+
+  VPN10        VPN20        VPN30
+
+
+
+
+
+---
+
+# VPN Segmentation
+
+
+## VPN10 - Hub and Spoke
+
+
+Purpose:
+
+Branch sites can communicate only with Data Center.
+
+
+
+          Data Center
+
+                |
+
+   -------------------------
+
+   |          |            |
+
+Branch1    Branch2     Branch3
+
+
 
 Allowed:
-
-```text
 Branch1 ---> Data Center
-
 Branch2 ---> Data Center
-
 Branch3 ---> Data Center
-```
+
+
 
 Blocked:
 
-```text
-Branch1 ---> Branch2  X
+Branch1 ---> Branch2
+Branch1 ---> Branch3
+Branch2 ---> Branch3
 
-Branch1 ---> Branch3  X
 
-Branch2 ---> Branch3  X
-```
-
-Use Cases:
-
-* ERP Systems
-* Central Applications
-* Database Services
-* Internal Resources
 
 ---
 
-# VPN 20 - Hub Transit Communication
+# VPN20 - Hub Transit
 
-## Purpose
 
-Branch sites communicate with each other through the Data Center.
+Purpose:
 
-Topology:
+Branch-to-Branch communication through Data Center.
 
-```text
-
-BR1 --------
-             \
-              Data Center
-             /
-BR2 --------
-
-BR3 --------
-
-```
 
 Traffic Flow:
 
-```text
+
 Branch1 ---> Data Center ---> Branch2
 
+Branch1 ---> Data Center ---> Branch3
+
 Branch2 ---> Data Center ---> Branch3
-```
+
+
 
 Use Cases:
 
-* Central Firewall Inspection
-* Security Control
-* Traffic Monitoring
-* Centralized Services
+- Firewall inspection
+- Central security services
+- Traffic monitoring
+
 
 ---
 
-# VPN 30 - Full Mesh Communication
+# VPN30 - Full Mesh
 
-## Purpose
 
-Branch sites communicate directly with each other.
+Purpose:
 
-Topology:
+Direct communication between branches.
 
-```text
 
-          BR1
-         /   \
-        /     \
-      BR2-----BR3
+          Branch1
 
-```
+          /     \
 
-Traffic Flow:
+         /       \
 
-```text
-BR1 <----> BR2
+    Branch2 ----- Branch3
 
-BR1 <----> BR3
 
-BR2 <----> BR3
-```
 
-Use Cases:
 
-* Voice Applications
-* Real-Time Services
-* Low Latency Communication
+Branch1 <----> Branch2
 
----
+Branch1 <----> Branch3
 
-# Implemented Features
+Branch2 <----> Branch3
 
-* Cisco SD-WAN Controller Deployment
-* Certificate-Based Authentication
-* OMP Routing
-* TLOC Management
-* VPN Segmentation
-* Centralized Policies
-* Hub and Spoke Design
-* Hub Transit Design
-* Full Mesh Design
-* Multi-VPN LAN Segmentation
 
----
+
 
 # Repository Structure
 
-```text
+
 cisco-sdwan-multi-vpn-lab/
 
 ├── README.md
 │
 ├── topology/
-│   └── sdwan-topology.png
+│ ├── sdwan-topology.png
+│ └── mpls-topology.png
 │
 ├── eve-ng/
-│   └── lab-files/
+│ └── lab-files/
+│
+├── mpls-underlay/
+│ ├── README.md
+│ ├── pe1/
+│ │ └── pe1-config.txt
+│ ├── pe2/
+│ │ └── pe2-config.txt
+│ ├── pe3/
+│ │ └── pe3-config.txt
+│ ├── pe4/
+│ │ └── pe4-config.txt
+│ └── core/
+│ └── core-config.txt
 │
 ├── controllers/
-│   ├── vmanage/
-│   ├── vsmart/
-│   └── vbond/
+│ ├── vmanage/
+│ ├── vsmart/
+│ └── vbond/
 │
 ├── edge-devices/
-│   ├── datacenter/
-│   ├── branch1/
-│   ├── branch2/
-│   └── branch3/
+│ ├── datacenter/
+│ ├── branch1/
+│ ├── branch2/
+│ └── branch3/
 │
 ├── certificates/
-│   ├── ca/
-│   └── csr/
+│ ├── ca/
+│ └── csr/
 │
 ├── policies/
 │
@@ -352,45 +446,67 @@ cisco-sdwan-multi-vpn-lab/
 │
 └── troubleshooting/
 
-```
+
+
+
+
 
 ---
 
-# Troubleshooting Notes
+# Troubleshooting
 
-Common issues and solutions will be documented:
 
-* Certificate Problems
-* Control Connection Failures
-* Controller Connectivity Issues
-* Policy Deployment Problems
-* Routing Issues
+Common issues:
 
-Example:
+- Certificate authentication failure
+- Control connection problems
+- MPLS connectivity issues
+- VPN routing problems
+- Policy deployment issues
 
-```text
-Issue:
-Device unable to establish control connection.
 
-Root Cause:
-Certificate authentication failure.
+Useful commands:
+show control connections
 
-Solution:
-Regenerate CSR and install signed certificate.
-```
+show omp peers
+
+show ip route
+
+show bgp vpnv4 summary
+
+show mpls ldp neighbor
+
+
+
+
+
+
+
+---
+
+# Future Improvements
+
+Planned:
+
+- Segment Routing MPLS
+- MPLS Traffic Engineering
+- BFD
 
 ---
 
 # Project Goals
 
+
 This lab demonstrates practical knowledge of:
 
-* SD-WAN Architecture
-* Enterprise WAN Design
-* VPN Segmentation
-* Policy-Based Traffic Control
-* PKI Infrastructure
-* EVE-NG Virtual Lab Deployment
+- Cisco SD-WAN Architecture
+- MPLS Service Provider Networks
+- Enterprise WAN Design
+- Overlay and Underlay Integration
+- VPN Segmentation
+- PKI Infrastructure
+- EVE-NG Network Simulation
+
 
 ---
 
