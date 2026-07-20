@@ -1,0 +1,190 @@
+Trying 192.168.122.195...
+Connected to 192.168.122.195.
+Escape character is '^]'.
+
+branch-2# show version 
+19.3.0
+branch-2# 
+branch-2# 
+branch-2# show running-config   
+system
+ host-name               branch-2
+ system-ip               1.0.0.5
+ site-id                 3
+ admin-tech-on-failure
+ no route-consistency-check
+ organization-name       ARASH-SDWAN
+ clock timezone Asia/Tehran
+ vbond 10.1.1.1
+ aaa
+  auth-order local radius tacacs
+  usergroup basic
+   task system read write
+   task interface read write
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  usergroup tenantadmin
+  !
+  user admin
+   password $6$V2AyKWqwib.HOXZu$I1.DMGCgmATpP9PUsUdffwcJVSQbFP8wPOPgHmsA/GDD1w/bgzuzcczKHCfVDPWNobrQRyjocq2AIKwHaLz/..
+  !
+ !
+ logging
+  disk
+   enable
+  !
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+ advertise connected
+ advertise static
+!
+security
+ ipsec
+  authentication-type ah-sha1-hmac sha1-hmac
+ !
+!
+vpn 0
+ interface ge0/0
+  ip address 172.20.1.14/30
+  ipv6 dhcp-client
+  tunnel-interface
+   encapsulation ipsec
+   color mpls restrict
+   allow-service all
+   no allow-service bgp
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service ospf
+   no allow-service stun
+   allow-service https
+  !
+  no shutdown
+ !
+ interface ge0/1
+  ip address 10.10.10.4/24
+  tunnel-interface
+   encapsulation ipsec
+   color biz-internet restrict
+   allow-service all
+   no allow-service bgp
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service ospf
+   no allow-service stun
+   allow-service https
+  !
+  no shutdown
+ !
+ ip route 10.1.1.0/24 10.10.10.1
+ ip route 10.1.1.0/24 172.20.1.13
+ ip route 172.20.1.0/24 172.20.1.13
+!
+vpn 10
+ interface ge0/2
+  ip address 172.30.1.9/30
+  no shutdown
+ !
+!
+vpn 20
+ interface ge0/3
+  ip address 172.31.1.9/30
+  no shutdown
+ !
+!
+vpn 30
+ interface ge0/4
+  ip address 172.32.1.9/30
+  no shutdown
+ !
+!
+vpn 512
+ interface eth0
+  ip dhcp-client
+  ipv6 dhcp-client
+  no shutdown
+ !
+!
+branch-2# 
+branch-2# 
+branch-2# 
+branch-2# 
+branch-2# s hce
+          ^
+% Invalid input detected at '^' marker.
+branch-2# s hcein
+          ^
+% Invalid input detected at '^' marker.
+branch-2# show certificate installed 
+
+Installed device certificates
+-----------------------------
+Certificate:
+    Data:
+        Version: 1 (0x0)
+        Serial Number: 3657429834 (0xd9fff34a)
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, CN=8b9e72cf-9a48-4453-b898-e4b794e1d5da, O=Viptela
+        Validity
+            Not Before: Feb 23 01:08:52 2026 GMT
+            Not After : Feb 21 01:08:52 2036 GMT
+        Subject: C=IR, ST=Tehran, L=Tehran, OU=ARASH-SDWAN, OU=ARASH-SDWAN, O=vIPtela Inc, CN=vedge-99d8e568-55c7-e6b4-b4df-2e21377719bc-1.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ea:b8:25:9b:46:1b:cf:2c:5a:c6:25:23:3d:8d:
+                    d3:60:07:16:db:4d:52:62:8b:f9:79:6c:db:4f:5e:
+                    f8:55:6c:99:48:6a:47:4e:b9:d2:a7:06:ee:65:13:
+                    f5:e7:5d:ee:d2:36:5f:41:4b:05:24:96:c7:b6:5e:
+                    4f:1b:29:75:92:2e:45:70:bc:34:f9:9e:77:e1:13:
+                    12:82:ae:28:40:79:9f:98:e6:bf:65:8b:ee:a7:5b:
+                    21:02:a5:da:77:7c:60:53:2d:f5:2f:db:5c:83:70:
+                    12:03:63:3f:18:3b:7a:75:ed:8d:17:3e:4f:cd:bf:
+                    d0:94:11:af:11:3b:1a:da:41:2c:9a:95:90:2f:f0:
+                    2b:22:21:54:a6:e8:a0:e3:79:c0:ed:9b:e0:a3:00:
+                    25:36:18:c3:76:c9:bf:6d:4a:df:a9:43:58:21:1b:
+                    16:a3:89:08:72:9d:1a:33:e9:95:dc:0a:5a:df:97:
+                    d3:2f:2f:89:fa:b2:a2:16:b2:5b:cd:b6:55:a3:9c:
+                    86:7d:68:41:f9:b7:bc:2c:65:4b:34:25:a6:3d:23:
+                    4c:b1:8b:4d:c5:cf:d0:09:41:a6:f0:69:49:5f:f5:
+                    c1:c4:c8:fd:69:3c:45:cd:a4:45:e5:36:ce:24:d9:
+                    d2:c8:dc:80:11:3e:dd:8c:33:4f:12:c9:fe:1a:ab:
+                    6f:e1
+                Exponent: 65537 (0x10001)
+    Signature Algorithm: sha256WithRSAEncryption
+         51:52:f9:32:96:c9:ac:9c:1a:32:ae:cf:a7:f3:10:79:10:4f:
+         34:e3:04:74:a5:a2:b3:fa:86:72:92:98:22:93:1d:89:27:af:
+         5d:bb:23:79:2b:89:91:82:0a:d3:fa:5a:be:81:a7:fd:ca:4d:
+         5e:c9:1c:6e:9a:39:00:39:4d:30:2e:dc:f9:2a:ed:6f:55:50:
+         1a:27:11:46:48:00:4c:6b:ff:ce:6c:9c:d8:40:51:3a:84:b4:
+         e0:c6:c3:f5:b0:ad:d0:88:c7:d1:c6:70:01:75:f9:d2:ed:37:
+         0e:98:30:af:a4:25:e4:5c:db:70:86:83:58:91:45:e6:36:3f:
+         28:0c:21:df:54:e9:e6:65:79:49:9b:4a:f8:04:d4:c7:99:d1:
+         dc:59:c2:e1:98:4f:f2:ff:f9:ae:c2:99:1a:c7:66:7b:d8:7f:
+         0a:0f:43:f1:73:63:79:1f:78:b8:ae:59:4a:ef:16:bf:6d:87:
+         26:fd:3f:17:22:21:aa:7a:97:dd:2d:54:4f:49:5e:f4:eb:fa:
+         29:12:9e:73:d0:12:da:97:fe:09:c3:f4:a3:7c:27:40:f4:6a:
+         14:ce:9c:a8:d7:c8:e7:16:6f:f0:55:c1:63:bf:e1:b8:ea:f2:
+         51:bd:fe:d4:26:f3:1e:d3:75:8f:c8:a7:3f:fe:6e:e4:dd:53:
+         97:bd:a9:9e
+
+branch-2#  

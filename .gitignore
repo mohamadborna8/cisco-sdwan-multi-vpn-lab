@@ -1,0 +1,14 @@
+# Private keys
+*.key
+*.pem
+
+# Easy-RSA private data
+private/
+certs_by_serial/
+
+# CA database
+index.txt*
+serial*
+
+# Temporary files
+*.old

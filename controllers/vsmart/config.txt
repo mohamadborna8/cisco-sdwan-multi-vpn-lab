@@ -1,0 +1,850 @@
+Trying 192.168.122.195...
+Connected to 192.168.122.195.
+Escape character is '^]'.
+
+viptela 19.3.0 
+
+Vsmart login: admin
+Password: 
+Welcome to Viptela CLI
+admin connected from 127.0.0.1 using console on Vsmart
+Vsmart# 
+Vsmart# 
+Vsmart# show version 
+19.3.0
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show running-config 
+system
+ host-name             Vsmart
+ system-ip             1.0.0.2
+ site-id               100
+ admin-tech-on-failure
+ sp-organization-name  ARASH-SDWAN
+ organization-name     ARASH-SDWAN
+ clock timezone Asia/Tehran
+ vbond 10.1.1.1
+ aaa
+  auth-order local radius tacacs
+  usergroup basic
+   task system read write
+   task interface read write
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  user admin
+   password $6$siwKBQ==$wT2lUa9BSreDPI6gB8sl4E6PAJoVXgMbgv/whJ8F1C6sWdRazdxorYYTLrL6syiG6qnLABTnrE96HJiKF6QRq1
+  !
+ !
+ logging
+  disk
+   enable
+  !
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+!
+vpn 0
+ name transport
+ interface eth0
+  description Transport
+  ip address 10.1.1.3/24
+  tunnel-interface
+   allow-service all
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service stun
+  !
+  no shutdown
+ !
+ ip route 0.0.0.0/0 10.1.1.10
+!
+vpn 512
+ name managment
+ interface eth1
+  ip dhcp-client
+  no shutdown
+ !
+!
+policy
+ lists
+  vpn-list vpn10
+   vpn 10
+  !
+  vpn-list vpn20
+   vpn 20
+  !
+  vpn-list vpn30
+   vpn 30
+  !
+  tloc-list tloc-int
+   tloc 1.0.0.3 color biz-internet encap ipsec preference 0
+  !
+  tloc-list tloc-mpls1
+   tloc 1.0.0.3 color mpls encap ipsec preference 0
+  !
+  site-list HUB
+   site-id 1
+  !
+  site-list spoke
+   site-id 2
+   site-id 3
+   site-id 4
+  !
+  prefix-list _AnyIpv4PrefixList
+   ip-prefix 0.0.0.0/0 le 32
+  !
+ !
+ control-policy mypolicy
+  sequence 1
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 11
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 21
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn10
+   !
+   action accept
+   !
+  !
+  sequence 31
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-int
+    !
+   !
+  !
+  sequence 41
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-mpls1
+    !
+   !
+  !
+  sequence 51
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn20
+   !
+   action accept
+   !
+  !
+  sequence 61
+   match tloc
+    site-list HUB
+   !
+   action accept
+   !
+  !
+  sequence 71
+   match tloc
+    site-list spoke
+   !
+   action accept
+   !
+  !
+  default-action reject
+ !
+!
+apply-policy
+ site-list spoke
+  control-policy mypolicy out
+ !
+!
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# Trying 192.168.122.195...
+Connected to 192.168.122.195.
+Escape character is '^]'.
+
+viptela 19.3.0 
+
+Vsmart login: admin
+Password: 
+Welcome to Viptela CLI
+admin connected from 127.0.0.1 using console on Vsmart
+Vsmart# 
+Vsmart# 
+Vsmart# show version 
+19.3.0
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show running-config 
+system
+ host-name             Vsmart
+ system-ip             1.0.0.2
+ site-id               100
+ admin-tech-on-failure
+ sp-organization-name  ARASH-SDWAN
+ organization-name     ARASH-SDWAN
+ clock timezone Asia/Tehran
+ vbond 10.1.1.1
+ aaa
+  auth-order local radius tacacs
+  usergroup basic
+   task system read write
+   task interface read write
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  user admin
+   password $6$siwKBQ==$wT2lUa9BSreDPI6gB8sl4E6PAJoVXgMbgv/whJ8F1C6sWdRazdxorYYTLrL6syiG6qnLABTnrE96HJiKF6QRq1
+  !
+ !
+ logging
+  disk
+   enable
+  !
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+!
+vpn 0
+ name transport
+ interface eth0
+  description Transport
+  ip address 10.1.1.3/24
+  tunnel-interface
+   allow-service all
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service stun
+  !
+  no shutdown
+ !
+ ip route 0.0.0.0/0 10.1.1.10
+!
+vpn 512
+ name managment
+ interface eth1
+  ip dhcp-client
+  no shutdown
+ !
+!
+policy
+ lists
+  vpn-list vpn10
+   vpn 10
+  !
+  vpn-list vpn20
+   vpn 20
+  !
+  vpn-list vpn30
+   vpn 30
+  !
+  tloc-list tloc-int
+   tloc 1.0.0.3 color biz-internet encap ipsec preference 0
+  !
+  tloc-list tloc-mpls1
+   tloc 1.0.0.3 color mpls encap ipsec preference 0
+  !
+  site-list HUB
+   site-id 1
+  !
+  site-list spoke
+   site-id 2
+   site-id 3
+   site-id 4
+  !
+  prefix-list _AnyIpv4PrefixList
+   ip-prefix 0.0.0.0/0 le 32
+  !
+ !
+ control-policy mypolicy
+  sequence 1
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 11
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 21
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn10
+   !
+   action accept
+   !
+  !
+  sequence 31
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-int
+    !
+   !
+  !
+  sequence 41
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-mpls1
+    !
+   !
+  !
+  sequence 51
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn20
+   !
+   action accept
+   !
+  !
+  sequence 61
+   match tloc
+    site-list HUB
+   !
+   action accept
+   !
+  !
+  sequence 71
+   match tloc
+    site-list spoke
+   !
+   action accept
+   !
+  !
+  default-action reject
+ !
+!
+apply-policy
+ site-list spoke
+  control-policy mypolicy out
+ !
+!
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show certificate installed 
+
+Server certificate
+------------------
+
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            ec:88:2b:d2:17:d2:02:aa:7e:10:f2:06:50:a3:3f
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=sdwan-root-ca
+        Validity
+            Not Before: Feb 22 20:46:33 2026 GMT
+            Not After : May 27 20:46:33 2028 GMT
+        Subject: C=ir, ST=ir, L=tehran, O=ARASH-SDWAN, OU=ARASH-SDWAN, OU=ARASH-SDWAN, CN=vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ac:45:8e:6c:03:c6:1b:65:ab:f3:a8:f3:10:ab:
+                    61:df:f6:13:1c:96:29:65:2f:8e:ba:c7:11:3f:0e:
+                    8c:fb:91:13:02:b3:fc:92:1e:8a:4e:ba:cc:55:89:
+                    64:79:2f:1b:27:b1:53:38:00:13:96:85:65:bc:80:
+                    15:f5:61:58:96:a5:41:ba:d8:4e:52:f6:b2:25:0e:
+                    eb:a3:ae:5e:5a:a8:4f:dc:0b:c6:19:5c:23:12:7e:
+                    7c:5e:09:b4:5b:70:cc:61:cb:2d:17:0f:58:65:a7:
+                    01:a9:27:0e:a8:b6:3d:5f:d2:3a:39:44:c9:c5:7b:
+                    a1:9c:ba:ac:8e:de:ad:5b:8d:91:28:5e:ee:f4:66:
+                    85:54:3b:28:aa:a9:d3:5c:7c:64:8d:69:ff:23:ab:
+                    0f:09:0b:f5:ae:5e:7f:24:ec:ec:3c:23:12:80:32:
+                    84:59:4b:9c:62:dd:25:82:3f:3f:a7:0d:8c:c2:24:
+                    f4:60:4b:e8:5d:79:9b:ff:95:9c:af:06:0a:8f:a6:
+                    a6:d5:b1:f3:9f:d6:ad:73:38:76:bc:87:e5:57:df:
+                    0e:16:e9:1d:85:38:e1:19:82:69:e9:3f:1e:cf:75:
+         Trying 192.168.122.195...
+Connected to 192.168.122.195.
+Escape character is '^]'.
+
+viptela 19.3.0 
+
+Vsmart login: admin
+Password: 
+Welcome to Viptela CLI
+admin connected from 127.0.0.1 using console on Vsmart
+Vsmart# 
+Vsmart# 
+Vsmart# show version 
+19.3.0
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show running-config 
+system
+ host-name             Vsmart
+ system-ip             1.0.0.2
+ site-id               100
+ admin-tech-on-failure
+ sp-organization-name  ARASH-SDWAN
+ organization-name     ARASH-SDWAN
+ clock timezone Asia/Tehran
+ vbond 10.1.1.1
+ aaa
+  auth-order local radius tacacs
+  usergroup basic
+   task system read write
+   task interface read write
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  user admin
+   password $6$siwKBQ==$wT2lUa9BSreDPI6gB8sl4E6PAJoVXgMbgv/whJ8F1C6sWdRazdxorYYTLrL6syiG6qnLABTnrE96HJiKF6QRq1
+  !
+ !
+ logging
+  disk
+   enable
+  !
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+!
+vpn 0
+ name transport
+ interface eth0
+  description Transport
+  ip address 10.1.1.3/24
+  tunnel-interface
+   allow-service all
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service stun
+  !
+  no shutdown
+ !
+ ip route 0.0.0.0/0 10.1.1.10
+!
+vpn 512
+ name managment
+ interface eth1
+  ip dhcp-client
+  no shutdown
+ !
+!
+policy
+ lists
+  vpn-list vpn10
+   vpn 10
+  !
+  vpn-list vpn20
+   vpn 20
+  !
+  vpn-list vpn30
+   vpn 30
+  !
+  tloc-list tloc-int
+   tloc 1.0.0.3 color biz-internet encap ipsec preference 0
+  !
+  tloc-list tloc-mpls1
+   tloc 1.0.0.3 color mpls encap ipsec preference 0
+  !
+  site-list HUB
+   site-id 1
+  !
+  site-list spoke
+   site-id 2
+   site-id 3
+   site-id 4
+  !
+  prefix-list _AnyIpv4PrefixList
+   ip-prefix 0.0.0.0/0 le 32
+  !
+ !
+ control-policy mypolicy
+  sequence 1
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 11
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn30
+   !
+   action accept
+   !
+  !
+  sequence 21
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn10
+   !
+   action accept
+   !
+  !
+  sequence 31
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-int
+    !
+   !
+  !
+  sequence 41
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   spoke
+    vpn-list    vpn20
+   !
+   action accept
+    set
+     tloc-list tloc-mpls1
+    !
+   !
+  !
+  sequence 51
+   match route
+    prefix-list _AnyIpv4PrefixList
+    site-list   HUB
+    vpn-list    vpn20
+   !
+   action accept
+   !
+  !
+  sequence 61
+   match tloc
+    site-list HUB
+   !
+   action accept
+   !
+  !
+  sequence 71
+   match tloc
+    site-list spoke
+   !
+   action accept
+   !
+  !
+  default-action reject
+ !
+!
+apply-policy
+ site-list spoke
+  control-policy mypolicy out
+ !
+!
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show certificate installed 
+
+Server certificate
+------------------
+
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            ec:88:2b:d2:17:d2:02:aa:7e:10:f2:06:50:a3:3f
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=sdwan-root-ca
+        Validity
+            Not Before: Feb 22 20:46:33 2026 GMT
+            Not After : May 27 20:46:33 2028 GMT
+        Subject: C=ir, ST=ir, L=tehran, O=ARASH-SDWAN, OU=ARASH-SDWAN, OU=ARASH-SDWAN, CN=vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ac:45:8e:6c:03:c6:1b:65:ab:f3:a8:f3:10:ab:
+                    61:df:f6:13:1c:96:29:65:2f:8e:ba:c7:11:3f:0e:
+                    8c:fb:91:13:02:b3:fc:92:1e:8a:4e:ba:cc:55:89:
+                    64:79:2f:1b:27:b1:53:38:00:13:96:85:65:bc:80:
+                    15:f5:61:58:96:a5:41:ba:d8:4e:52:f6:b2:25:0e:
+                    eb:a3:ae:5e:5a:a8:4f:dc:0b:c6:19:5c:23:12:7e:
+                    7c:5e:09:b4:5b:70:cc:61:cb:2d:17:0f:58:65:a7:
+                    01:a9:27:0e:a8:b6:3d:5f:d2:3a:39:44:c9:c5:7b:
+                    a1:9c:ba:ac:8e:de:ad:5b:8d:91:28:5e:ee:f4:66:
+                    85:54:3b:28:aa:a9:d3:5c:7c:64:8d:69:ff:23:ab:
+                    0f:09:0b:f5:ae:5e:7f:24:ec:ec:3c:23:12:80:32:
+                    84:59:4b:9c:62:dd:25:82:3f:3f:a7:0d:8c:c2:24:
+                    f4:60:4b:e8:5d:79:9b:ff:95:9c:af:06:0a:8f:a6:
+                    a6:d5:b1:f3:9f:d6:ad:73:38:76:bc:87:e5:57:df:
+                    0e:16:e9:1d:85:38:e1:19:82:69:e9:3f:1e:cf:75:
+                    ca:9b:3f:66:d4:04:f0:7f:6e:3a:bd:46:0e:6d:8c:
+                    91:f4:2b:b3:4f:29:61:0a:21:30:b4:c1:57:68:00:
+                    8c:61
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                76:58:EC:98:61:21:62:90:AC:43:C0:27:5A:17:C0:8E:C1:3F:3E:79
+            X509v3 Authority Key Identifier: 
+                keyid:A5:FC:94:D6:18:FA:D2:A4:37:C9:E6:FD:8A:DD:84:8E:77:E7:B4:A0
+                DirName:/CN=sdwan-root-ca
+                serial:46:1A:83:D5:F8:4D:DF:E0:95:16:46:A7:7C:3B:1D:AC:36:2C:EC:EE
+
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com
+    Signature Algorithm: sha256WithRSAEncryption
+         87:a0:d7:d3:5b:e0:f2:d0:0c:a7:33:ca:9a:c1:7c:7e:ab:ea:
+         51:e7:d6:ea:9d:0d:a8:73:89:4d:40:6f:7d:18:e0:cc:fb:15:
+         77:97:db:5c:f3:3c:c5:cb:ae:de:28:e5:15:ee:98:2e:26:a6:
+         f7:81:36:21:d5:38:c1:7d:fe:b3:2d:2d:0f:fc:e6:d6:af:e7:
+         a8:ae:61:85:28:9d:e7:e8:a4:39:0d:4b:36:78:6b:be:e6:ac:
+         bb:d1:9f:ff:25:95:32:e4:7b:0c:fa:4d:3d:ba:c8:b0:09:31:
+         05:1e:df:2d:6f:5d:a4:67:43:c8:f3:5f:22:60:b8:fc:7a:28:
+         98:56:59:57:a0:98:e5:d3:7c:8b:2d:82:27:84:7a:bf:10:13:
+         c3:05:01:52:e0:fa:67:97:ec:5f:a1:63:b5:4e:94:90:93:9e:
+         93:9a:2c:9b:aa:0e:50:a3:79:21:6d:8b:b3:e8:ad:e3:6f:ee:
+         df:b8:36:a0:8b:50:71:a0:a7:a6:35:71:86:f7:d4:ec:ff:8e:
+         6a:71:38:f4:66:40:e4:81:5f:38:bd:c5:b8:c4:aa:b7:f8:48:
+         1d:00:1e:69:ca:9f:17:d2:d4:65:d7:e2:c1:b8:77:82:d7:6c:
+         8d:25:37:26:79:15:b3:a0:ed:fb:35:05:0f:02:a0:f5:25:52:
+         71:8b:4f:5b
+Vsmart#             ca:9b:3f:66:d4:04:f0:7f:6e:3a:bd:46:0e:6d:8c:
+                    91:f4:2b:b3:4f:29:61:0a:21:30:b4:c1:57:68:00:
+                    8c:61
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                76:58:EC:98:61:21:62:90:AC:43:C0:27:5A:17:C0:8E:C1:3F:3E:79
+            X509v3 Authority Key Identifier: 
+                keyid:A5:FC:94:D6:18:FA:D2:A4:37:C9:E6:FD:8A:DD:84:8E:77:E7:B4:A0
+                DirName:/CN=sdwan-root-ca
+                serial:46:1A:83:D5:F8:4D:DF:E0:95:16:46:A7:7C:3B:1D:AC:36:2C:EC:EE
+
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com
+    Signature Algorithm: sha256WithRSAEncryption
+         87:a0:d7:d3:5b:e0:f2:d0:0c:a7:33:ca:9a:c1:7c:7e:ab:ea:
+         51:e7:d6:ea:9d:0d:a8:73:89:4d:40:6f:7d:18:e0:cc:fb:15:
+         77:97:db:5c:f3:3c:c5:cb:ae:de:28:e5:15:ee:98:2e:26:a6:
+         f7:81:36:21:d5:38:c1:7d:fe:b3:2d:2d:0f:fc:e6:d6:af:e7:
+         a8:ae:61:85:28:9d:e7:e8:a4:39:0d:4b:36:78:6b:be:e6:ac:
+         bb:d1:9f:ff:25:95:32:e4:7b:0c:fa:4d:3d:ba:c8:b0:09:31:
+         05:1e:df:2d:6f:5d:a4:67:43:c8:f3:5f:22:60:b8:fc:7a:28:
+         98:56:59:57:a0:98:e5:d3:7c:8b:2d:82:27:84:7a:bf:10:13:
+         c3:05:01:52:e0:fa:67:97:ec:5f:a1:63:b5:4e:94:90:93:9e:
+         93:9a:2c:9b:aa:0e:50:a3:79:21:6d:8b:b3:e8:ad:e3:6f:ee:
+         df:b8:36:a0:8b:50:71:a0:a7:a6:35:71:86:f7:d4:ec:ff:8e:
+         6a:71:38:f4:66:40:e4:81:5f:38:bd:c5:b8:c4:aa:b7:f8:48:
+         1d:00:1e:69:ca:9f:17:d2:d4:65:d7:e2:c1:b8:77:82:d7:6c:
+         8d:25:37:26:79:15:b3:a0:ed:fb:35:05:0f:02:a0:f5:25:52:
+         71:8b:4f:5b
+Vsmart#  
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# 
+Vsmart# show certificate installed 
+
+Server certificate
+------------------
+
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            ec:88:2b:d2:17:d2:02:aa:7e:10:f2:06:50:a3:3f
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=sdwan-root-ca
+        Validity
+            Not Before: Feb 22 20:46:33 2026 GMT
+            Not After : May 27 20:46:33 2028 GMT
+        Subject: C=ir, ST=ir, L=tehran, O=ARASH-SDWAN, OU=ARASH-SDWAN, OU=ARASH-SDWAN, CN=vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ac:45:8e:6c:03:c6:1b:65:ab:f3:a8:f3:10:ab:
+                    61:df:f6:13:1c:96:29:65:2f:8e:ba:c7:11:3f:0e:
+                    8c:fb:91:13:02:b3:fc:92:1e:8a:4e:ba:cc:55:89:
+                    64:79:2f:1b:27:b1:53:38:00:13:96:85:65:bc:80:
+                    15:f5:61:58:96:a5:41:ba:d8:4e:52:f6:b2:25:0e:
+                    eb:a3:ae:5e:5a:a8:4f:dc:0b:c6:19:5c:23:12:7e:
+                    7c:5e:09:b4:5b:70:cc:61:cb:2d:17:0f:58:65:a7:
+                    01:a9:27:0e:a8:b6:3d:5f:d2:3a:39:44:c9:c5:7b:
+                    a1:9c:ba:ac:8e:de:ad:5b:8d:91:28:5e:ee:f4:66:
+                    85:54:3b:28:aa:a9:d3:5c:7c:64:8d:69:ff:23:ab:
+                    0f:09:0b:f5:ae:5e:7f:24:ec:ec:3c:23:12:80:32:
+                    84:59:4b:9c:62:dd:25:82:3f:3f:a7:0d:8c:c2:24:
+                    f4:60:4b:e8:5d:79:9b:ff:95:9c:af:06:0a:8f:a6:
+                    a6:d5:b1:f3:9f:d6:ad:73:38:76:bc:87:e5:57:df:
+                    0e:16:e9:1d:85:38:e1:19:82:69:e9:3f:1e:cf:75:
+                    ca:9b:3f:66:d4:04:f0:7f:6e:3a:bd:46:0e:6d:8c:
+                    91:f4:2b:b3:4f:29:61:0a:21:30:b4:c1:57:68:00:
+                    8c:61
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                76:58:EC:98:61:21:62:90:AC:43:C0:27:5A:17:C0:8E:C1:3F:3E:79
+            X509v3 Authority Key Identifier: 
+                keyid:A5:FC:94:D6:18:FA:D2:A4:37:C9:E6:FD:8A:DD:84:8E:77:E7:B4:A0
+                DirName:/CN=sdwan-root-ca
+                serial:46:1A:83:D5:F8:4D:DF:E0:95:16:46:A7:7C:3B:1D:AC:36:2C:EC:EE
+
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:vsmart-ff44e883-653a-4472-82d9-938057ec2092-1.test.com
+    Signature Algorithm: sha256WithRSAEncryption
+         87:a0:d7:d3:5b:e0:f2:d0:0c:a7:33:ca:9a:c1:7c:7e:ab:ea:
+         51:e7:d6:ea:9d:0d:a8:73:89:4d:40:6f:7d:18:e0:cc:fb:15:
+         77:97:db:5c:f3:3c:c5:cb:ae:de:28:e5:15:ee:98:2e:26:a6:
+         f7:81:36:21:d5:38:c1:7d:fe:b3:2d:2d:0f:fc:e6:d6:af:e7:
+         a8:ae:61:85:28:9d:e7:e8:a4:39:0d:4b:36:78:6b:be:e6:ac:
+         bb:d1:9f:ff:25:95:32:e4:7b:0c:fa:4d:3d:ba:c8:b0:09:31:
+         05:1e:df:2d:6f:5d:a4:67:43:c8:f3:5f:22:60:b8:fc:7a:28:
+         98:56:59:57:a0:98:e5:d3:7c:8b:2d:82:27:84:7a:bf:10:13:
+         c3:05:01:52:e0:fa:67:97:ec:5f:a1:63:b5:4e:94:90:93:9e:
+         93:9a:2c:9b:aa:0e:50:a3:79:21:6d:8b:b3:e8:ad:e3:6f:ee:
+         df:b8:36:a0:8b:50:71:a0:a7:a6:35:71:86:f7:d4:ec:ff:8e:
+         6a:71:38:f4:66:40:e4:81:5f:38:bd:c5:b8:c4:aa:b7:f8:48:
+         1d:00:1e:69:ca:9f:17:d2:d4:65:d7:e2:c1:b8:77:82:d7:6c:
+         8d:25:37:26:79:15:b3:a0:ed:fb:35:05:0f:02:a0:f5:25:52:
+         71:8b:4f:5b
+Vsmart#  

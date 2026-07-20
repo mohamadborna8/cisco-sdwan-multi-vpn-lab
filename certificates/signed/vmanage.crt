@@ -1,0 +1,92 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            bd:8b:0e:30:d3:df:f2:43:b6:be:c9:7d:28:08:48:f4
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=sdwan-root-ca
+        Validity
+            Not Before: Feb 22 20:39:38 2026 GMT
+            Not After : May 27 20:39:38 2028 GMT
+        Subject: C=ir, ST=ir, L=tehran, O=ARASH-SDWAN, OU=ARASH-SDWAN, OU=ARASH-SDWAN, CN=vmanage-8b9e72cf-9a48-4453-b898-e4b794e1d5da-0.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:a5:21:7a:75:60:51:8c:fb:d8:e6:19:8e:6d:a7:
+                    cf:80:d6:80:9b:e0:8c:89:c3:3a:85:e9:1e:83:a7:
+                    82:8d:b3:82:05:a8:43:04:06:dd:7b:5b:02:35:89:
+                    6a:91:a2:9b:0f:d1:fa:57:36:bc:b6:d1:ce:38:72:
+                    e3:f7:6f:82:75:4e:f0:f3:ff:b9:ca:c3:18:7a:46:
+                    c7:95:69:69:e7:50:ac:a5:39:ab:82:ee:93:47:4d:
+                    6f:2f:f4:8b:3c:fa:29:03:00:80:bb:1b:b3:c9:a6:
+                    95:f5:69:f6:85:a6:a1:7f:2d:c9:19:c9:ee:0c:1d:
+                    00:3d:6e:e6:2c:0a:87:d1:59:d9:3b:88:35:65:83:
+                    15:87:bb:1f:80:a0:52:bc:54:68:df:c0:ba:3f:da:
+                    18:c8:90:dc:4c:13:9b:1d:53:b7:02:c5:69:6f:ff:
+                    6d:7b:7d:3d:db:ce:3e:4f:93:7e:89:a7:32:ae:8d:
+                    19:a7:f6:e1:07:15:cf:aa:52:aa:7e:03:7d:bf:4b:
+                    61:e0:71:a1:3d:1a:d2:c5:5e:9d:8c:6c:12:7e:71:
+                    f5:32:d2:f8:68:e7:d1:fa:9e:31:12:48:e7:59:9d:
+                    3c:23:d2:56:05:3c:ea:a3:3a:06:71:a8:8d:ac:69:
+                    f7:e8:3a:b9:98:47:ed:e5:b9:ba:40:d7:56:c3:c9:
+                    78:2d
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                A1:A0:29:9C:66:C4:E7:CA:DD:2C:F4:E6:15:BE:86:6F:77:07:08:DC
+            X509v3 Authority Key Identifier: 
+                keyid:A5:FC:94:D6:18:FA:D2:A4:37:C9:E6:FD:8A:DD:84:8E:77:E7:B4:A0
+                DirName:/CN=sdwan-root-ca
+                serial:46:1A:83:D5:F8:4D:DF:E0:95:16:46:A7:7C:3B:1D:AC:36:2C:EC:EE
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:vmanage-8b9e72cf-9a48-4453-b898-e4b794e1d5da-0.test.com
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        79:7f:63:c0:1b:10:8f:ba:71:ed:65:00:ae:e9:f9:5b:81:8e:
+        ab:76:cd:d0:d0:f7:bd:0e:35:14:a9:33:a4:0c:c9:a3:46:3a:
+        c4:94:9f:67:9b:6f:cb:bd:f6:a5:b0:62:8e:59:c5:ab:de:f4:
+        8c:80:f6:cf:76:8f:a1:96:f4:1a:b3:46:7c:39:95:1f:8a:1a:
+        82:ac:26:2e:a0:a8:1b:e7:04:9f:56:6c:a3:12:9a:44:ca:52:
+        4b:37:ef:b5:86:57:e8:65:24:f9:d8:2a:5e:11:d3:e9:31:1d:
+        04:fd:a8:6b:54:ad:fd:f6:78:64:99:23:e3:e5:af:8b:85:10:
+        13:19:14:46:bf:cc:5b:a8:b7:9f:44:64:d2:6e:1f:e4:3e:a2:
+        c2:40:49:00:a5:95:fd:28:14:e9:54:ca:e7:68:6d:52:2b:ed:
+        99:e4:ff:39:9b:d1:12:50:22:f6:b0:52:b8:99:f0:ee:aa:30:
+        3a:27:9d:0a:5f:9a:bc:15:f6:83:16:b6:1b:f7:39:22:d2:c9:
+        0e:9b:a6:da:dc:6a:f0:93:a4:59:51:c2:c8:ef:a4:48:96:46:
+        fc:68:1f:cc:af:7d:41:75:57:c4:34:76:53:bd:84:87:ad:02:
+        fe:96:7b:97:77:a1:15:a3:39:c3:58:69:ff:9e:df:2d:7a:87:
+        4e:c4:8a:bf
+-----BEGIN CERTIFICATE-----
+MIIEWDCCA0CgAwIBAgIRAL2LDjDT3/JDtr7JfSgISPQwDQYJKoZIhvcNAQELBQAw
+GDEWMBQGA1UEAwwNc2R3YW4tcm9vdC1jYTAeFw0yNjAyMjIyMDM5MzhaFw0yODA1
+MjcyMDM5MzhaMIHLMQswCQYDVQQGEwJpcjELMAkGA1UECBMCaXIxDzANBgNVBAcT
+BnRlaHJhbjEUMBIGA1UEChMLQVJBU0gtU0RXQU4xFDASBgNVBAsTC0FSQVNILVNE
+V0FOMRQwEgYDVQQLEwtBUkFTSC1TRFdBTjFAMD4GA1UEAxM3dm1hbmFnZS04Yjll
+NzJjZi05YTQ4LTQ0NTMtYjg5OC1lNGI3OTRlMWQ1ZGEtMC50ZXN0LmNvbTEaMBgG
+CSqGSIb3DQEJARYLbUBnbWFpbC5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
+ggEKAoIBAQClIXp1YFGM+9jmGY5tp8+A1oCb4IyJwzqF6R6Dp4KNs4IFqEMEBt17
+WwI1iWqRopsP0fpXNry20c44cuP3b4J1TvDz/7nKwxh6RseVaWnnUKylOauC7pNH
+TW8v9Is8+ikDAIC7G7PJppX1afaFpqF/LckZye4MHQA9buYsCofRWdk7iDVlgxWH
+ux+AoFK8VGjfwLo/2hjIkNxME5sdU7cCxWlv/217fT3bzj5Pk36JpzKujRmn9uEH
+Fc+qUqp+A32/S2HgcaE9GtLFXp2MbBJ+cfUy0vho59H6njESSOdZnTwj0lYFPOqj
+OgZxqI2saffoOrmYR+3lubpA11bDyXgtAgMBAAGjgegwgeUwCQYDVR0TBAIwADAd
+BgNVHQ4EFgQUoaApnGbE58rdLPTmFb6Gb3cHCNwwUwYDVR0jBEwwSoAUpfyU1hj6
+0qQ3yeb9it2EjnfntKChHKQaMBgxFjAUBgNVBAMMDXNkd2FuLXJvb3QtY2GCFEYa
+g9X4Td/glRZGp3w7Haw2LOzuMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAsGA1UdDwQE
+AwIFoDBCBgNVHREEOzA5gjd2bWFuYWdlLThiOWU3MmNmLTlhNDgtNDQ1My1iODk4
+LWU0Yjc5NGUxZDVkYS0wLnRlc3QuY29tMA0GCSqGSIb3DQEBCwUAA4IBAQB5f2PA
+GxCPunHtZQCu6flbgY6rds3Q0Pe9DjUUqTOkDMmjRjrElJ9nm2/LvfalsGKOWcWr
+3vSMgPbPdo+hlvQas0Z8OZUfihqCrCYuoKgb5wSfVmyjEppEylJLN++1hlfoZST5
+2CpeEdPpMR0E/ahrVK399nhkmSPj5a+LhRATGRRGv8xbqLefRGTSbh/kPqLCQEkA
+pZX9KBTpVMrnaG1SK+2Z5P85m9ESUCL2sFK4mfDuqjA6J50KX5q8FfaDFrYb9zki
+0skOm6ba3Grwk6RZUcLI76RIlkb8aB/Mr31BdVfENHZTvYSHrQL+lnuXd6EVoznD
+WGn/nt8teodOxIq/
+-----END CERTIFICATE-----

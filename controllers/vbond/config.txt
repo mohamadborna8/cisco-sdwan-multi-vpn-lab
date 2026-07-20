@@ -1,0 +1,185 @@
+Trying 192.168.122.195...
+Connected to 192.168.122.195.
+Escape character is '^]'.
+
+viptela 19.3.0 
+
+vbond login: 
+viptela 19.3.0 
+
+vbond login: 
+viptela 19.3.0 
+
+vbond login: admin
+Password: 
+Welcome to Viptela CLI
+admin connected from 127.0.0.1 using console on vbond
+vbond# 
+vbond# 
+vbond# 
+vbond# 
+vbond# 
+vbond# 
+vbond# sh ver
+19.3.0
+vbond# 
+vbond# 
+vbond# 
+vbond# 
+vbond# show running-config 
+system
+ host-name               vbond
+ system-ip               1.0.0.1
+ site-id                 100
+ admin-tech-on-failure
+ no route-consistency-check
+ organization-name       ARASH-SDWAN
+ clock timezone Asia/Tehran
+ vbond 10.1.1.1 local
+ aaa
+  auth-order local radius tacacs
+  usergroup basic
+   task system read write
+   task interface read write
+  !
+  usergroup netadmin
+  !
+  usergroup operator
+   task system read
+   task interface read
+   task policy read
+   task routing read
+   task security read
+  !
+  usergroup tenantadmin
+  !
+  user admin
+   password $6$dUgo4VwFGW5guAeM$NPSD9ecNLd0Swg5nffk.cgPrZnq2/ZHUXCqYjZSOWEU2ORG5K0ns0t7cIwuKD2Foci/9vqdLmOzRI0.Tdd9Pq0
+  !
+ !
+ logging
+  disk
+   enable
+  !
+ !
+!
+omp
+ no shutdown
+ graceful-restart
+ advertise connected
+ advertise static
+!
+security
+ ipsec
+  authentication-type ah-sha1-hmac sha1-hmac
+ !
+!
+vpn 0
+ interface ge0/0
+  ip address 10.1.1.1/24
+  ipv6 dhcp-client
+  tunnel-interface
+   encapsulation ipsec
+   allow-service all
+   no allow-service bgp
+   allow-service dhcp
+   allow-service dns
+   allow-service icmp
+   no allow-service sshd
+   no allow-service netconf
+   no allow-service ntp
+   no allow-service ospf
+   allow-service stun
+   allow-service https
+  !
+  no shutdown
+ !
+ ip route 10.10.10.0/24 10.1.1.10
+ ip route 172.20.1.0/24 10.1.1.10
+ ip route 192.168.122.0/24 10.1.1.10
+!
+vpn 512
+ interface eth0
+  ip dhcp-client
+  ipv6 dhcp-client
+  no shutdown
+ !
+!
+vbond# 
+vbond# 
+vbond# 
+vbond# 
+vbond# show certificate installed 
+
+Server certificate
+------------------
+
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            77:98:32:2b:a4:2b:a5:76:b2:72:da:bc:1b:c5:b4:79
+    Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=sdwan-root-ca
+        Validity
+            Not Before: Feb 22 20:46:24 2026 GMT
+            Not After : May 27 20:46:24 2028 GMT
+        Subject: C=ir, ST=ir, L=tehran, O=ARASH-SDWAN, OU=ARASH-SDWAN, OU=ARASH-SDWAN, CN=vbond-8a6cbb7c-bab3-4249-a2f7-b9b8274062e6-1.test.com/emailAddress=m@gmail.com
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:91:eb:b3:2d:ab:bb:87:f7:b6:8c:58:7c:af:be:
+                    cd:39:1a:e0:0d:83:c4:16:bc:31:73:cc:ae:68:d2:
+                    fe:ff:92:c3:a6:22:04:0e:13:fe:eb:79:2f:1b:fa:
+                    7b:78:c7:fd:a1:2b:13:b7:34:ca:04:b2:d2:fc:14:
+                    8c:81:bd:3b:ef:fe:9a:3d:1e:37:19:a1:27:59:1d:
+                    cb:aa:fe:ab:7b:12:7b:c9:29:85:58:62:53:fa:31:
+                    7f:fd:c6:4b:98:0e:01:56:0d:e3:ee:5f:1b:a0:84:
+                    9c:b7:23:28:7d:c4:0c:05:fb:68:cf:f7:91:66:39:
+                    f4:2d:5c:da:a1:2d:8a:36:18:33:9b:b2:bd:5e:83:
+                    32:e4:54:10:97:ba:92:9e:6c:60:43:ae:fc:63:d5:
+                    5b:47:df:8e:c9:18:e2:55:85:31:3f:13:b8:af:f7:
+                    23:bd:86:53:61:c9:50:1a:d7:02:90:33:84:32:16:
+                    a7:3d:8f:16:cd:cf:65:77:e8:dc:f5:c7:89:c2:3d:
+                    14:aa:d1:de:ad:00:bf:18:b7:c3:14:25:d8:3e:c4:
+                    71:34:aa:5c:de:7d:69:dd:50:45:4e:55:2a:c0:c6:
+                    be:02:5c:3a:12:f9:58:2e:31:3a:b0:32:0b:60:c6:
+                    10:53:1e:80:90:63:a0:1b:ef:78:76:32:14:bb:d2:
+                    b9:f1
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                D9:22:8F:6D:BF:E7:6C:D3:AA:5A:96:29:4F:07:39:BB:38:67:89:2B
+            X509v3 Authority Key Identifier: 
+                keyid:A5:FC:94:D6:18:FA:D2:A4:37:C9:E6:FD:8A:DD:84:8E:77:E7:B4:A0
+                DirName:/CN=sdwan-root-ca
+                serial:46:1A:83:D5:F8:4D:DF:E0:95:16:46:A7:7C:3B:1D:AC:36:2C:EC:EE
+
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Alternative Name: 
+                DNS:vbond-8a6cbb7c-bab3-4249-a2f7-b9b8274062e6-1.test.com
+    Signature Algorithm: sha256WithRSAEncryption
+         4c:8a:f0:55:c7:50:91:7b:2e:5f:88:64:4d:ba:76:e4:6b:28:
+         00:1b:35:7e:ff:8f:cf:01:6e:e5:e7:0e:97:44:f0:40:26:0d:
+         a5:bc:d5:5a:ff:e0:05:8b:c4:a6:17:16:df:93:52:ed:53:32:
+         f6:db:70:8c:4a:67:b6:45:6a:26:96:1d:23:21:df:8c:4e:23:
+         1f:ec:77:44:81:8f:45:4f:f8:f6:83:07:7a:b3:15:5b:c7:83:
+         0f:0e:4b:ce:fd:23:11:73:22:44:6b:9f:ae:31:dc:a3:dd:36:
+         23:3f:51:3b:08:4e:94:57:59:71:f1:31:52:0b:f6:46:52:4e:
+         a6:e9:85:b7:e2:ec:97:1b:54:72:e4:9e:8a:3b:89:ea:de:2c:
+         1c:bb:41:06:37:f7:e8:b9:e6:26:d6:08:18:a0:58:56:7f:42:
+         94:a9:bc:f1:bb:71:d5:32:ac:f8:2e:1c:e0:ec:04:92:82:f9:
+         cb:51:e8:73:f1:3a:0a:be:a1:f3:15:af:1c:8b:79:de:bf:a8:
+         80:78:5b:0f:aa:ec:2d:6e:ec:5b:57:f9:8a:e3:d3:c5:09:dd:
+         1f:ba:bc:e9:5a:4f:3c:93:32:05:6c:67:a1:69:a5:29:78:0f:
+         1d:ae:dc:b0:c7:8c:5a:70:d6:b0:3b:5c:d0:cc:69:dd:50:f7:
+         c9:55:0d:dd
+vbond# 
+vbond# 
+vbond# 
